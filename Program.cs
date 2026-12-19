@@ -69,6 +69,10 @@ class Program {
         }
         return new SentenceParseResult(sentence_plain, sentence_html, word_plain, word_html);
     }
+    private static bool IsWav(ReadOnlySpan<byte> data) {
+        if (data.Length < 12) return false;
+        return data[0] == 'R' && data[1] == 'I' && data[2] == 'F' && data[3] == 'F' && data[8] == 'W' && data[9] == 'A' && data[10] == 'V' && data[11] == 'E';
+    }
     public static void Main(string[] args) {
         var builder = WebApplication.CreateBuilder(args);
         var connection_string = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -76,6 +80,7 @@ class Program {
         builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite(connection_string));
         builder.Services.AddScoped<AuthService>();
         builder.Services.AddScoped<TTSService>();
+        builder.Services.AddScoped<UploadsService>();
         var app = builder.Build();
         app.UseDefaultFiles();
         app.UseStaticFiles();
@@ -87,7 +92,8 @@ class Program {
 
         var users_api = app.MapGroup("/api/users");
         var decks_api = app.MapGroup("/api/decks");
-        var audio_api = app.MapGroup("/api/audio");
+        var uploads_api = app.MapGroup("/api/uploads");
+        var voice_actors_api = app.MapGroup("/api/voice_actors");
 
         app.MapGet("/health", async () => {
             return Results.Ok(new {message = "running"});
@@ -180,7 +186,7 @@ class Program {
             return Results.Ok(new {message = "changes has been aplied"});
         });
 
-        decks_api.MapDelete("/{deck_id:int}", async (AppDbContext db, TTSService tts, int deck_id, CurrentUser current_user) => {
+        decks_api.MapDelete("/{deck_id:int}", async (AppDbContext db, UploadsService uploads, int deck_id, CurrentUser current_user) => {
             Deck? deck = await db.Decks.FindAsync(deck_id);
             if (deck is null) {
                 return Results.NotFound(new {message = "deck not found", id = deck_id});
@@ -190,7 +196,7 @@ class Program {
             }
             List<string> doomed_files = await db.Cards.Where(card => card.DeckId == deck.Id).Select(card => card.AudioId).ToListAsync();
             foreach (string file_id in doomed_files) {
-                tts.DeleteSound(file_id);
+                uploads.DeleteFile(file_id);
             }
             db.Decks.Remove(deck);
             await db.SaveChangesAsync();
@@ -210,7 +216,7 @@ class Program {
             return Results.Ok(card);
         });
 
-        decks_api.MapPost("/{deck_id:int}/cards", async (AppDbContext db, TTSService tts, CreateCardRequest request, int deck_id, CurrentUser current_user) => {
+        decks_api.MapPost("/{deck_id:int}/cards", async (AppDbContext db, TTSService tts, UploadsService uploads, CreateCardRequest request, int deck_id, CurrentUser current_user) => {
             Deck? deck = await db.Decks.FindAsync(deck_id);
             if (deck is null) {
                 return Results.NotFound(new {message = "deck not found", id = deck_id});
@@ -219,22 +225,53 @@ class Program {
             }
             SentenceParseResult jap_parse_result = ParseRawSentence(request.raw_japanese_sentence);
             SentenceParseResult rus_parse_result = ParseRawSentence(request.raw_russian_sentence);
-            string? audio_id = await tts.TextToSpeech(jap_parse_result.SentencePlain);
-            if (audio_id is null) {
+            VoiceActor? actor = await db.VoiceActors.FindAsync(request.voice_actor_id);
+            if (actor is null) {
+                return Results.BadRequest(new {message = "actor not found", id = request.voice_actor_id});
+            }
+            byte[] sound_bytes = await tts.TextToSpeech(jap_parse_result.SentencePlain, actor);
+            if (sound_bytes.Length == 0) {
                 return Results.InternalServerError();
             }
+            string audio_id = await uploads.UploadFile(sound_bytes);
             Card card = new Card {ContextHint = request.context_hint, DeckId = deck_id, AudioId = audio_id, SentenceHtml = jap_parse_result.SentenceHtml, SentencePlain = jap_parse_result.SentencePlain, SentenceTranslation = rus_parse_result.SentencePlain, WordTranslation = rus_parse_result.WordPlain, WordHtml = jap_parse_result.WordHtml, WordPlain = jap_parse_result.WordPlain};
             db.Cards.Add(card);
             await db.SaveChangesAsync();
             return Results.Created($"/decks/{deck_id}/cards/{card.Id}", card);
         });
 
-        audio_api.MapGet("/{audio_id}", async (TTSService tts, string audio_id) => {
-            byte[] audio = await tts.GetSound(audio_id);
+        uploads_api.MapGet("/{upload_id}", async (UploadsService uploads, string upload_id) => {
+            byte[] audio = await uploads.GetFile(upload_id);
             if (audio.Length == 0) {
-                return Results.NotFound(new {message = "audio not found", id = audio_id});
+                return Results.NotFound(new {message = "audio not found", id = upload_id});
             }
             return Results.Bytes(contents: audio, contentType: "audio/mpeg");
+        });
+
+        voice_actors_api.MapGet("/", async (AppDbContext db) => {
+            List<VoiceActor> voice_actors = await db.VoiceActors.OrderBy(v => v.Id).ToListAsync();
+            return Results.Ok(voice_actors);
+        });
+
+        voice_actors_api.MapGet("/{actor_id:int}", async (AppDbContext db, int actor_id) => {
+            VoiceActor? actor = await db.VoiceActors.FindAsync(actor_id);
+            if (actor is null) {
+                return Results.NotFound(new {message = "actor not found", id = actor_id});
+            }
+            return Results.Ok(actor);
+        });
+
+        voice_actors_api.MapPost("/", async (AppDbContext db, UploadsService uploads, CreateVoiceActorRequest request) => {
+            byte[] sound_bytes = Convert.FromBase64String(request.ReferenceAudioBase64);
+            // bool is_wav = IsWav(sound_bytes);
+            // if (!is_wav) {
+            //     return Results.StatusCode(StatusCodes.Status415UnsupportedMediaType);
+            // }
+            string reference_audio_id = await uploads.UploadFile(sound_bytes);
+            VoiceActor actor = new VoiceActor{Name = request.Name, Description = request.Description, ReferenceTranscription = request.ReferenceTranscription, ReferenceAudioId = reference_audio_id};
+            db.VoiceActors.Add(actor);
+            await db.SaveChangesAsync();
+            return Results.Created($"/voice_actors_api/{actor.Id}", actor);
         });
 
         app.MapGet("/secret", async (CurrentUser? current_user) => {
@@ -251,6 +288,5 @@ class Program {
         });
 
         app.Run();
-
     }
 }

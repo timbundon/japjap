@@ -11,6 +11,7 @@ public class AppDbContext: DbContext {
     public DbSet<Card> Cards => Set<Card>();
     public DbSet<CardStatistics> CardsStatistics => Set<CardStatistics>();
     public DbSet<Session> Sessions => Set<Session>();
+    public DbSet<VoiceActor> VoiceActors => Set<VoiceActor>();
     protected override void OnModelCreating(ModelBuilder modelBuilder) {
         modelBuilder.Entity<Deck>(entity => {
             entity.HasOne<User>().WithMany().HasForeignKey(d => d.OwnerId);

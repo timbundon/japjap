@@ -17,4 +17,4 @@ public class Card {
 
 //raw_japanese_sentence: わたしは[学校|がっこう]へ{[行|い]きます}
 //raw_russian_sentence: Я в школу {иду}
-public record CreateCardRequest(string raw_russian_sentence, string raw_japanese_sentence, string context_hint);
+public record CreateCardRequest(int voice_actor_id, string raw_russian_sentence, string raw_japanese_sentence, string context_hint);

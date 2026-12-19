@@ -43,7 +43,7 @@
     }
 
     .topbar-inner {
-      max-width: 1160px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -89,16 +89,16 @@
     }
 
     .container {
-      max-width: 1160px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 24px 20px 48px;
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 370px 1fr;
       gap: 20px;
       align-items: start;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .container { grid-template-columns: 1fr; }
     }
 
@@ -140,7 +140,7 @@
 
     label:first-child { margin-top: 0; }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 9px 11px;
       border-radius: 10px;
@@ -148,11 +148,22 @@
       background: var(--surface-2);
       color: var(--text);
       font-size: 0.9rem;
+      font-family: inherit;
       outline: none;
       transition: border-color 0.15s;
     }
 
-    input:focus, select:focus {
+    textarea {
+      resize: vertical;
+      min-height: 62px;
+    }
+
+    input[type="file"] {
+      padding: 7px 10px;
+      font-size: 0.82rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
       border-color: var(--accent);
     }
 
@@ -219,7 +230,56 @@
       border: 1px solid var(--border);
     }
 
-    /* Study Stage */
+    .actor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      max-height: 240px;
+      overflow: auto;
+    }
+
+    .actor-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .actor-card.selected {
+      border-color: var(--accent);
+      background: rgba(96, 165, 250, 0.08);
+    }
+
+    .actor-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .actor-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .actor-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .actor-actions button {
+      padding: 4px 9px;
+      font-size: 0.76rem;
+    }
+
     .stage {
       background: linear-gradient(180deg, rgba(96, 165, 250, 0.05), transparent 40%), var(--surface-2);
       border: 1px solid var(--border);
@@ -237,7 +297,6 @@
       margin-bottom: 10px;
     }
 
-    /* Фуригана чуть выше строки */
     .jp-sentence {
       font-size: 1.55rem;
       line-height: 2.35;
@@ -245,9 +304,7 @@
       min-height: 3.2rem;
     }
 
-    ruby {
-      ruby-position: over;
-    }
+    ruby { ruby-position: over; }
 
     ruby rt {
       font-size: 0.56em;
@@ -257,7 +314,6 @@
       transform: translateY(-3px);
     }
 
-    /* Выделение / подчёркивание целевого слова */
     .target-word {
       background: var(--target-bg);
       border-bottom: 2.5px solid var(--target-line);
@@ -326,7 +382,7 @@
       padding-top: 14px;
       border-top: 1px solid var(--border);
       display: none;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 10px;
       font-size: 0.84rem;
     }
@@ -383,7 +439,7 @@
 
     pre.log {
       margin: 10px 0 0;
-      max-height: 220px;
+      max-height: 240px;
       overflow: auto;
       font-size: 0.78rem;
       color: #cbd5e1;
@@ -409,7 +465,6 @@
   </header>
 
   <main class="container">
-    <!-- Левая колонка: Аккаунт + Колоды + Создание карточки -->
     <div class="stack">
       <section class="panel">
         <div class="panel-header">
@@ -436,6 +491,36 @@
 
       <section class="panel">
         <div class="panel-header">
+          <h2 class="panel-title">Актёры озвучки</h2>
+          <button style="padding:5px 10px;font-size:0.78rem" onclick="loadVoiceActors()">Обновить</button>
+        </div>
+
+        <label for="actorNameInput">Name</label>
+        <input id="actorNameInput" placeholder="Например, Hana Studio" />
+
+        <label for="actorDescInput">Description</label>
+        <input id="actorDescInput" placeholder="Мягкий женский голос / AI reference" />
+
+        <label for="actorRefAudioInput">ReferenceAudioBase64 (.wav)</label>
+        <input id="actorRefAudioInput" type="file" accept=".wav,audio/wav,audio/x-wav" />
+
+        <label for="actorRefTextInput">ReferenceTranscription</label>
+        <textarea id="actorRefTextInput" placeholder="Транскрипция эталонного WAV..."></textarea>
+
+        <div class="btn-row">
+          <button class="primary" onclick="createVoiceActor()">Создать актёра</button>
+        </div>
+
+        <div class="audio-bar" style="margin:12px 0 6px">
+          <audio id="actorAudioPlayer" controls preload="none"></audio>
+          <span class="audio-status" id="actorAudioStatus">Референс: —</span>
+        </div>
+
+        <div id="voiceActorsList" class="actor-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
           <h2 class="panel-title">Колода и карточки</h2>
           <button style="padding:5px 10px;font-size:0.78rem" onclick="loadDecks()">Обновить</button>
         </div>
@@ -450,6 +535,9 @@
         </div>
 
         <hr style="border:0;border-top:1px solid var(--border);margin:16px 0" />
+
+        <label for="voiceActorSelect">Актёр озвучки для карточки</label>
+        <select id="voiceActorSelect"></select>
 
         <label for="jpInput">Японское предложение</label>
         <input id="jpInput" value="[駅前|えきまえ]で[偶然|ぐうぜん]{[幼馴染|おさななじみ]}に[会|あ]いました" />
@@ -468,7 +556,6 @@
       </section>
     </div>
 
-    <!-- Правая колонка: Тренировка / ответ + аудио -->
     <div class="stack">
       <section class="panel">
         <div class="panel-header">
@@ -494,7 +581,7 @@
           <div class="audio-bar">
             <button style="padding:6px 10px;font-size:0.8rem" onclick="playCurrentAudio()">▶ Озвучка</button>
             <audio id="cardAudioPlayer" controls preload="none"></audio>
-            <span class="audio-status" id="audioStatus">AudioId: —</span>
+            <span class="audio-status" id="audioStatus">UploadId: —</span>
           </div>
 
           <label for="userAnswerInput">Ваш ответ (целевое слово, перевод или фраза)</label>
@@ -520,7 +607,11 @@
               <div class="bd-val" id="bdWordTr">—</div>
             </div>
             <div class="bd-item">
-              <div class="bd-label">AudioId</div>
+              <div class="bd-label">VoiceActor</div>
+              <div class="bd-val" id="bdActor">—</div>
+            </div>
+            <div class="bd-item">
+              <div class="bd-label">UploadId</div>
               <div class="bd-val" id="bdAudioId">—</div>
             </div>
           </div>
@@ -547,7 +638,15 @@
       document.getElementById("baseUrlInput").value = window.location.origin;
     }
 
+    const API = {
+      users: "/api/users",
+      decks: "/api/decks",
+      uploads: "/api/uploads",
+      voiceActors: "/api/voice_actors",
+    };
+
     let cards = [];
+    let voiceActors = [];
     let currentIndex = 0;
     let underlineOnlyMode = false;
     const reviewStubLog = [];
@@ -556,8 +655,16 @@
       return document.getElementById("baseUrlInput").value.trim().replace(/\/+$/, "");
     }
 
-    function field(obj, camel, pascal) {
-      return obj?.[camel] ?? obj?.[pascal] ?? "";
+    function field(obj, ...names) {
+      if (!obj) return "";
+      for (const n of names) {
+        if (obj[n] !== undefined && obj[n] !== null) return obj[n];
+      }
+      return "";
+    }
+
+    function uploadUrl(uploadId) {
+      return `${getBaseUrl()}${API.uploads}/${encodeURIComponent(String(uploadId))}`;
     }
 
     function logEvent(title, payload) {
@@ -569,12 +676,15 @@
 
     async function api(path, options = {}) {
       const url = `${getBaseUrl()}${path}`;
+      const isFormData = options.body instanceof FormData;
+      const headers = {
+        ...(isFormData ? {} : { "Content-Type": "application/json" }),
+        ...(options.headers || {}),
+      };
+
       const res = await fetch(url, {
         credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          ...(options.headers || {}),
-        },
+        headers,
         ...options,
       });
 
@@ -582,8 +692,19 @@
       let data = raw;
       try { data = raw ? JSON.parse(raw) : null; } catch (_) {}
 
-      logEvent(`${options.method || "GET"} ${path} → ${res.status}`, data);
+      logEvent(`${options.method || "GET"} ${path} -> ${res.status}`, data);
       return { ok: res.ok, status: res.status, data };
+    }
+
+    async function fileToBase64(file) {
+      const buf = await file.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      const chunkSize = 0x8000;
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
     }
 
     function toggleHighlightStyle() {
@@ -594,10 +715,6 @@
       btn.textContent = underlineOnlyMode ? "Только линия" : "Фон + линия";
     }
 
-    /**
-     * Подсвечивает / подчёркивает целевое слово (wordPlain) внутри HTML с <ruby>/<rt>.
-     * Строит отображение по текстовым узлам (игнорируя <rt>), чтобы не ломать теги <ruby>.
-     */
     function buildHighlightedJapaneseHtml(sentenceHtml, sentencePlain, wordPlain) {
       const fallback = sentenceHtml || sentencePlain || "";
       if (!wordPlain || !fallback) return fallback;
@@ -605,7 +722,6 @@
       const container = document.createElement("div");
       container.innerHTML = fallback;
 
-      // Собираем карту символов видимого текста (без <rt>) -> позиция в DOM
       const chars = [];
       function walk(node) {
         if (node.nodeType === Node.TEXT_NODE) {
@@ -629,7 +745,6 @@
       const lastChar = chars[endIdx - 1];
       if (!firstChar || !lastChar) return fallback;
 
-      // Находим общий <ruby> (если целевое слово внутри одного <ruby>), иначе оборачиваем Range
       const startRuby = firstChar.node.parentElement?.closest("ruby");
       const endRuby = lastChar.node.parentElement?.closest("ruby");
 
@@ -646,7 +761,6 @@
       try {
         range.surroundContents(span);
       } catch (_) {
-        // Если диапазон пересекает границы узлов, безопасно оборачиваем фрагмент
         const fragment = range.extractContents();
         span.appendChild(fragment);
         range.insertNode(span);
@@ -657,7 +771,7 @@
 
     // --- Auth ---
     async function registerUser() {
-      await api("/api/users/register", {
+      await api(`${API.users}/register`, {
         method: "POST",
         body: JSON.stringify({
           Pseudonym: document.getElementById("pseudonymInput").value,
@@ -667,7 +781,7 @@
     }
 
     async function loginUser() {
-      const r = await api("/api/users/login", {
+      const r = await api(`${API.users}/login`, {
         method: "POST",
         body: JSON.stringify({
           Pseudonym: document.getElementById("pseudonymInput").value,
@@ -676,26 +790,168 @@
       });
       if (r.ok) {
         document.getElementById("sessionPill").textContent = "active";
-        await loadDecks();
+        await Promise.all([loadDecks(), loadVoiceActors()]);
       }
     }
 
     async function logoutUser() {
-      await api("/api/users/logout", { method: "POST" });
+      await api(`${API.users}/logout`, { method: "POST" });
       document.getElementById("sessionPill").textContent = "logged out";
     }
 
     async function listUsers() {
-      await api("/api/users");
+      await api(API.users);
     }
 
     async function checkSecret() {
       await api("/secret");
     }
 
+    // --- Voice Actors ---
+    async function loadVoiceActors() {
+      const r = await api(`${API.voiceActors}/`);
+      if (!r.ok || !Array.isArray(r.data)) return;
+
+      voiceActors = r.data;
+      renderVoiceActors();
+      renderVoiceActorSelect();
+    }
+
+    function renderVoiceActorSelect() {
+      const sel = document.getElementById("voiceActorSelect");
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">— Без актёра —</option>`;
+
+      for (const a of voiceActors) {
+        const id = field(a, "id", "Id");
+        const name = field(a, "name", "Name");
+        const opt = document.createElement("option");
+        opt.value = String(id);
+        opt.textContent = `${name} (#${id})`;
+        sel.appendChild(opt);
+      }
+
+      if (prev && [...sel.options].some(o => o.value === prev)) {
+        sel.value = prev;
+      }
+    }
+
+    function renderVoiceActors() {
+      const list = document.getElementById("voiceActorsList");
+      const selectedId = document.getElementById("voiceActorSelect").value;
+      list.innerHTML = "";
+
+      if (voiceActors.length === 0) {
+        list.innerHTML = `<div class="actor-meta">Актёров пока нет</div>`;
+        return;
+      }
+
+      for (const a of voiceActors) {
+        const id = field(a, "id", "Id");
+        const name = field(a, "name", "Name");
+        const desc = field(a, "description", "Description");
+        const refText = field(a, "referenceTranscription", "ReferenceTranscription");
+        const refAudioId = field(a, "referenceAudioId", "ReferenceAudioId");
+
+        const card = document.createElement("div");
+        card.className = "actor-card" + (String(id) === selectedId ? " selected" : "");
+        card.innerHTML = `
+          <div class="actor-top">
+            <span>${escapeHtml(name)}</span>
+            <span class="pill">#${escapeHtml(id)}</span>
+          </div>
+          ${desc ? `<div class="actor-meta">${escapeHtml(desc)}</div>` : ""}
+          ${refText ? `<div class="actor-meta">Текст: ${escapeHtml(refText)}</div>` : ""}
+          <div class="actor-actions">
+            <button type="button" onclick="selectVoiceActor('${escapeAttr(id)}')">Выбрать</button>
+            <button type="button" onclick="inspectVoiceActor('${escapeAttr(id)}')">JSON</button>
+            ${refAudioId !== "" ? `<button type="button" onclick="playActorReference('${escapeAttr(id)}', '${escapeAttr(refAudioId)}')">▶ Референс</button>` : ""}
+          </div>
+        `;
+        list.appendChild(card);
+      }
+    }
+
+    function escapeHtml(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(v) {
+      return String(v ?? "").replace(/'/g, "&#39;");
+    }
+
+    function selectVoiceActor(id) {
+      document.getElementById("voiceActorSelect").value = String(id);
+      renderVoiceActors();
+    }
+
+    async function inspectVoiceActor(id) {
+      await api(`${API.voiceActors}/${encodeURIComponent(String(id))}`);
+    }
+
+    async function playActorReference(actorId, audioId) {
+      const player = document.getElementById("actorAudioPlayer");
+      const status = document.getElementById("actorAudioStatus");
+      player.src = uploadUrl(audioId);
+      status.textContent = `Актёр #${actorId} · upload #${audioId}`;
+      try {
+        await player.play();
+      } catch (err) {
+        setNotice("err", `Не удалось воспроизвести референс: ${err.message}`);
+      }
+    }
+
+    async function createVoiceActor() {
+      const name = document.getElementById("actorNameInput").value.trim();
+      const description = document.getElementById("actorDescInput").value.trim();
+      const refText = document.getElementById("actorRefTextInput").value.trim();
+      const fileInput = document.getElementById("actorRefAudioInput");
+      const file = fileInput.files?.[0];
+
+      if (!name) {
+        setNotice("info", "Укажите Name актёра.");
+        return;
+      }
+      if (!file) {
+        setNotice("info", "Выберите файл (.wav).");
+        return;
+      }
+
+      const referenceAudioBase64 = await fileToBase64(file);
+
+      const r = await api(`${API.voiceActors}/`, {
+        method: "POST",
+        body: JSON.stringify({
+          Name: name,
+          Description: description,
+          ReferenceTranscription: refText,
+          ReferenceAudioBase64: referenceAudioBase64,
+        }),
+      });
+
+      if (r.ok) {
+        document.getElementById("actorNameInput").value = "";
+        document.getElementById("actorDescInput").value = "";
+        document.getElementById("actorRefTextInput").value = "";
+        fileInput.value = "";
+        await loadVoiceActors();
+        const createdId = field(r.data, "id", "Id");
+        if (createdId !== "") {
+          selectVoiceActor(createdId);
+        }
+        setNotice("ok", `Актёр «${name}» создан.`);
+      } else if (r.status === 415) {
+        setNotice("err", "Сервер вернул 415: проверьте формат WAV.");
+      }
+    }
+
     // --- Decks & Cards ---
     async function loadDecks() {
-      const r = await api("/api/decks/");
+      const r = await api(`${API.decks}/`);
       if (!r.ok || !Array.isArray(r.data)) return;
 
       const select = document.getElementById("deckSelect");
@@ -723,7 +979,7 @@
     async function createDeck() {
       const name = document.getElementById("newDeckNameInput").value.trim();
       if (!name) return;
-      const r = await api("/api/decks/", {
+      const r = await api(`${API.decks}/`, {
         method: "POST",
         body: JSON.stringify({ Name: name }),
       });
@@ -742,13 +998,19 @@
       const deckId = document.getElementById("deckSelect").value;
       if (!deckId) return;
 
-      const r = await api(`/api/decks/${deckId}/cards`, {
+      const actorVal = document.getElementById("voiceActorSelect").value;
+      const payload = {
+        raw_japanese_sentence: document.getElementById("jpInput").value,
+        raw_russian_sentence: document.getElementById("ruInput").value,
+        context_hint: document.getElementById("hintInput").value,
+      };
+      if (actorVal) {
+        payload.voice_actor_id = Number(actorVal) || actorVal;
+      }
+
+      const r = await api(`${API.decks}/${deckId}/cards`, {
         method: "POST",
-        body: JSON.stringify({
-          raw_japanese_sentence: document.getElementById("jpInput").value,
-          raw_russian_sentence: document.getElementById("ruInput").value,
-          context_hint: document.getElementById("hintInput").value,
-        }),
+        body: JSON.stringify(payload),
       });
       if (r.ok) {
         await loadCards();
@@ -758,7 +1020,7 @@
     async function loadCards() {
       const deckId = document.getElementById("deckSelect").value;
       if (!deckId) return;
-      const r = await api(`/api/decks/${deckId}/cards`);
+      const r = await api(`${API.decks}/${deckId}/cards`);
       if (!r.ok || !Array.isArray(r.data)) return;
 
       cards = r.data;
@@ -812,13 +1074,19 @@
         document.getElementById("studyHint").textContent = "";
         player.removeAttribute("src");
         player.load();
-        status.textContent = "AudioId: —";
+        status.textContent = "UploadId: —";
         return;
       }
 
       const c = cards[currentIndex];
       const id = field(c, "id", "Id");
-      const audioId = field(c, "audioId", "AudioId");
+      const uploadId = field(c, "audioId", "AudioId", "uploadId", "UploadId");
+      const actorId = field(c, "voiceActorId", "VoiceActorId");
+      const actorObj = voiceActors.find(a => String(field(a, "id", "Id")) === String(actorId));
+      const actorLabel = actorObj
+        ? `${field(actorObj, "name", "Name")} (#${actorId})`
+        : (actorId ? `#${actorId}` : "—");
+
       const jpHtml = field(c, "sentenceHtml", "SentenceHtml");
       const jpPlain = field(c, "sentencePlain", "SentencePlain");
       const wordPlain = field(c, "wordPlain", "WordPlain");
@@ -831,10 +1099,9 @@
       document.getElementById("studyJp").innerHTML = buildHighlightedJapaneseHtml(jpHtml, jpPlain, wordPlain);
       document.getElementById("studyHint").textContent = hint ? `Подсказка: ${hint}` : "";
 
-      if (audioId) {
-        const audioUrl = `${getBaseUrl()}/api/audio/${encodeURIComponent(audioId)}`;
-        player.src = audioUrl;
-        status.textContent = `AudioId: ${audioId}`;
+      if (uploadId !== "") {
+        player.src = uploadUrl(uploadId);
+        status.textContent = `UploadId: ${uploadId}`;
       } else {
         player.removeAttribute("src");
         player.load();
@@ -844,13 +1111,14 @@
       document.getElementById("bdWordPlain").textContent = wordPlain || "—";
       document.getElementById("bdSentencePlain").textContent = jpPlain || "—";
       document.getElementById("bdWordTr").textContent = field(c, "wordTranslation", "WordTranslation") || "—";
-      document.getElementById("bdAudioId").textContent = audioId || "—";
+      document.getElementById("bdActor").textContent = actorLabel;
+      document.getElementById("bdAudioId").textContent = uploadId !== "" ? String(uploadId) : "—";
     }
 
     async function playCurrentAudio() {
       const player = document.getElementById("cardAudioPlayer");
       if (!player.src) {
-        setNotice("info", "У этой карточки нет AudioId.");
+        setNotice("info", "У этой карточки нет UploadId.");
         return;
       }
       try {
@@ -918,6 +1186,8 @@
       logEvent("STUB review (локально)", entry);
       setNotice("info", `Оценка «${rating}» сохранена локально (заглушка под будущий POST).`);
     }
+
+    loadVoiceActors().catch(() => {});
   </script>
 </body>
 </html>

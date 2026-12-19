@@ -1,5 +1,8 @@
 import requests
 
+#Teto word of the day! Baguette! It's French for bread. Miku, have you seen mine? Oh, wait. I ate it.
+
+
 BASE_URL = "http://localhost:1488"  # замените на свой порт/адрес API
 
 USERNAME = "test_student_01"
