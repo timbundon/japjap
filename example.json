@@ -1,0 +1,12 @@
+{
+  "word": "猫",
+  "word_reading": "ねこ",
+  "word_ru": "кот",
+  "context_hint": "[о живом] 〜がいる",
+  "sentence_tokens": [
+    { "text": "あそこに", "reading": null, "is_target": false },
+    { "text": "猫", "reading": "ねこ", "is_target": true },
+    { "text": "がいます。", "reading": null, "is_target": false }
+  ],
+  "sentence_ru": "Вон там есть кот."
+}
