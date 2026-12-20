@@ -81,6 +81,7 @@ class Program {
         builder.Services.AddScoped<AuthService>();
         builder.Services.AddScoped<TTSService>();
         builder.Services.AddScoped<UploadsService>();
+        builder.Services.AddScoped<CardAnswerService>();
         var app = builder.Build();
         app.UseDefaultFiles();
         app.UseStaticFiles();
@@ -238,6 +239,11 @@ class Program {
             db.Cards.Add(card);
             await db.SaveChangesAsync();
             return Results.Created($"/decks/{deck_id}/cards/{card.Id}", card);
+        });
+
+        decks_api.MapPost("/{deck_id:int}/cards/{card_id:int}/answer", async (CardAnswerService answers, int deck_id, int card_id, CardAnswerRequest request, CurrentUser current_user) => {
+            bool ok = await answers.Answer(request, card_id, current_user.UserId);
+            return Results.Ok(new {message = "counted"});
         });
 
         uploads_api.MapGet("/{upload_id}", async (UploadsService uploads, string upload_id) => {

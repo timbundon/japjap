@@ -1,4 +1,4 @@
-/Audios
+/Uploads
 /app.db
 /app.db-shm
 /app.db-wal
@@ -6,3 +6,6 @@
 /appsettings.json
 /bin
 /obj
+/sample*
+/test.py
+/.editorconfig

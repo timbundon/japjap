@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace App.Models;
 
 public class User {
-    public static readonly double[] DefaultWeights = [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755];
+    public static readonly double[] DefaultWeights = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
     public int Id{get;set;}
     public string Pseudonym{get;set;} = "";
     public string PasswordHash{get;set;} = "";

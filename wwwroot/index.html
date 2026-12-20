@@ -17,7 +17,6 @@
       --target-bg: rgba(251, 191, 36, 0.16);
       --target-line: #fbbf24;
       --ok: #34d399;
-      --warn: #fbbf24;
       --err: #f87171;
       --radius: 14px;
     }
@@ -53,18 +52,8 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .brand-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.01em;
-    }
-
+    .brand { display: flex; align-items: baseline; gap: 10px; }
+    .brand-title { font-weight: 700; font-size: 1.05rem; }
     .brand-tag {
       font-size: 0.78rem;
       color: var(--muted);
@@ -74,19 +63,8 @@
       border: 1px solid var(--border);
     }
 
-    .server-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .server-bar input {
-      width: 220px;
-      padding: 6px 10px;
-      font-size: 0.85rem;
-    }
+    .server-bar { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+    .server-bar input { width: 220px; padding: 6px 10px; font-size: 0.85rem; }
 
     .container {
       max-width: 1220px;
@@ -98,15 +76,9 @@
       align-items: start;
     }
 
-    @media (max-width: 960px) {
-      .container { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 960px) { .container { grid-template-columns: 1fr; } }
 
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    .stack { display: flex; flex-direction: column; gap: 20px; }
 
     .panel {
       background: var(--surface);
@@ -124,20 +96,9 @@
       margin-bottom: 14px;
     }
 
-    .panel-title {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 600;
-    }
+    .panel-title { margin: 0; font-size: 0.98rem; font-weight: 600; }
 
-    label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 10px;
-      margin-bottom: 4px;
-    }
-
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 10px; margin-bottom: 4px; }
     label:first-child { margin-top: 0; }
 
     input, select, textarea {
@@ -150,29 +111,12 @@
       font-size: 0.9rem;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.15s;
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 62px;
-    }
+    textarea { resize: vertical; min-height: 62px; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 
-    input[type="file"] {
-      padding: 7px 10px;
-      font-size: 0.82rem;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
     .btn-row > * { flex: 1; }
 
     button {
@@ -184,42 +128,13 @@
       font-size: 0.86rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, transform 0.05s;
     }
 
-    button:hover {
-      background: #222d44;
-      border-color: rgba(148, 163, 184, 0.28);
-    }
-
-    button:active { transform: scale(0.99); }
-
-    button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #071020;
-      font-weight: 600;
-    }
-
-    button.primary:hover { background: #7ab4fb; }
-
-    button.ok {
-      background: rgba(52, 211, 153, 0.14);
-      border-color: rgba(52, 211, 153, 0.35);
-      color: var(--ok);
-    }
-
-    button.warn {
-      background: rgba(251, 191, 36, 0.14);
-      border-color: rgba(251, 191, 36, 0.35);
-      color: var(--warn);
-    }
-
-    button.err {
-      background: rgba(248, 113, 113, 0.14);
-      border-color: rgba(248, 113, 113, 0.35);
-      color: var(--err);
-    }
+    button:hover:not(:disabled) { background: #222d44; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #071020; font-weight: 600; }
+    button.ok { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35); color: var(--ok); }
+    button.err { background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.35); color: var(--err); }
 
     .pill {
       font-size: 0.75rem;
@@ -230,55 +145,11 @@
       border: 1px solid var(--border);
     }
 
-    .actor-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
-      max-height: 240px;
-      overflow: auto;
-    }
-
-    .actor-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .actor-card.selected {
-      border-color: var(--accent);
-      background: rgba(96, 165, 250, 0.08);
-    }
-
-    .actor-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .actor-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      word-break: break-word;
-    }
-
-    .actor-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .actor-actions button {
-      padding: 4px 9px;
-      font-size: 0.76rem;
-    }
+    .actor-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; max-height: 220px; overflow: auto; }
+    .actor-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .actor-card.selected { border-color: var(--accent); background: rgba(96, 165, 250, 0.08); }
+    .actor-top { display: flex; align-items: center; justify-content: space-between; font-size: 0.88rem; font-weight: 600; }
+    .actor-meta { font-size: 0.78rem; color: var(--muted); word-break: break-word; }
 
     .stage {
       background: linear-gradient(180deg, rgba(96, 165, 250, 0.05), transparent 40%), var(--surface-2);
@@ -288,90 +159,76 @@
       margin-top: 12px;
     }
 
-    .stage-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .jp-sentence {
-      font-size: 1.55rem;
-      line-height: 2.35;
-      margin: 10px 0 12px;
-      min-height: 3.2rem;
-    }
+    .stage-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+    .jp-sentence { font-size: 1.55rem; line-height: 2.35; margin: 10px 0 12px; min-height: 3.2rem; }
+    .jp-sentence.hidden-prompt { display: none; }
 
     ruby { ruby-position: over; }
-
-    ruby rt {
-      font-size: 0.56em;
-      line-height: 1.1;
-      color: var(--accent);
-      font-weight: 500;
-      transform: translateY(-3px);
-    }
+    ruby rt { font-size: 0.56em; line-height: 1.1; color: var(--accent); font-weight: 500; transform: translateY(-3px); }
+    .no-furigana ruby rt { display: none; }
 
     .target-word {
       background: var(--target-bg);
       border-bottom: 2.5px solid var(--target-line);
       border-radius: 6px;
       padding: 2px 5px 1px;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
     }
+    .underline-only .target-word { background: transparent; border-radius: 0; padding: 0 1px; }
 
-    .underline-only .target-word {
-      background: transparent;
-      border-radius: 0;
-      padding: 0 1px;
-    }
-
-    .ru-sentence {
-      font-size: 1rem;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .hint-line {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
+    .ru-sentence { font-size: 1.05rem; margin-bottom: 6px; }
+    .ru-sentence.hidden-prompt { display: none; }
+    .hint-line { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
 
     .audio-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin: 12px 0 16px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin: 12px 0 16px; padding: 10px 12px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .audio-bar.hidden-audio { display: none; }
+    .audio-bar audio { height: 32px; flex: 1; min-width: 180px; }
+    .audio-status { font-size: 0.78rem; color: var(--muted); }
+
+    .canvas-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
     }
-
-    .audio-bar audio {
-      height: 32px;
-      flex: 1;
-      min-width: 180px;
-    }
-
-    .audio-status {
-      font-size: 0.78rem;
+    .canvas-box.show { display: block; }
+    .canvas-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
       color: var(--muted);
     }
-
-    .notice {
-      margin-top: 10px;
-      padding: 10px 12px;
+    canvas#drawCanvas {
+      width: 100%;
+      height: 220px;
+      display: block;
       border-radius: 10px;
-      font-size: 0.85rem;
-      display: none;
+      background: #070b12;
+      border: 1px solid var(--border);
+      touch-action: none;
+      cursor: crosshair;
     }
 
+    .reveal-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px dashed rgba(96, 165, 250, 0.4);
+      font-size: 0.92rem;
+    }
+    .reveal-box.show { display: block; }
+
+    .notice { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; display: none; }
     .notice.show { display: block; }
     .notice.ok { background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.3); color: var(--ok); }
     .notice.err { background: rgba(248, 113, 113, 0.12); border: 1px solid rgba(248, 113, 113, 0.3); color: var(--err); }
@@ -382,64 +239,12 @@
       padding-top: 14px;
       border-top: 1px solid var(--border);
       display: none;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      font-size: 0.84rem;
     }
+    .breakdown.show { display: block; }
 
-    .breakdown.show { display: grid; }
-
-    .bd-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-
-    .bd-label { color: var(--muted); font-size: 0.74rem; }
-    .bd-val { margin-top: 2px; word-break: break-word; }
-
-    .cards-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
-
-    .chip {
-      font-size: 0.78rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .chip.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    details.console-box {
-      margin-top: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-    }
-
-    details.console-box summary {
-      cursor: pointer;
-      font-size: 0.85rem;
-      color: var(--muted);
-      user-select: none;
-    }
-
-    pre.log {
-      margin: 10px 0 0;
-      max-height: 240px;
+    pre.raw-json {
+      margin: 0;
+      max-height: 320px;
       overflow: auto;
       font-size: 0.78rem;
       color: #cbd5e1;
@@ -447,6 +252,25 @@
       padding: 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .cards-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .chip {
+      font-size: 0.78rem; padding: 5px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+
+    details.console-box {
+      margin-top: 20px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 16px;
+    }
+    details.console-box summary { cursor: pointer; font-size: 0.85rem; color: var(--muted); }
+    pre.log {
+      margin: 10px 0 0; max-height: 240px; overflow: auto; font-size: 0.78rem;
+      color: #cbd5e1; background: var(--bg); padding: 12px; border-radius: 10px; border: 1px solid var(--border);
     }
   </style>
 </head>
@@ -455,7 +279,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-title">JapJap</span>
-        <span class="brand-tag">API & Trainer UI</span>
+        <span class="brand-tag">Binary FSRS-6 UI</span>
       </div>
       <div class="server-bar">
         <span>API</span>
@@ -499,7 +323,7 @@
         <input id="actorNameInput" placeholder="Например, Hana Studio" />
 
         <label for="actorDescInput">Description</label>
-        <input id="actorDescInput" placeholder="Мягкий женский голос / AI reference" />
+        <input id="actorDescInput" placeholder="Мягкий женский голос" />
 
         <label for="actorRefAudioInput">ReferenceAudioBase64 (.wav)</label>
         <input id="actorRefAudioInput" type="file" accept=".wav,audio/wav,audio/x-wav" />
@@ -528,10 +352,12 @@
         <label for="deckSelect">Колода</label>
         <select id="deckSelect" onchange="loadCards()"></select>
 
-        <label for="newDeckNameInput">Создать колоду</label>
+        <label for="newDeckNameInput">Создать / переименовать колоду</label>
         <div class="btn-row" style="margin-top:4px">
           <input id="newDeckNameInput" placeholder="Название колоды..." />
           <button style="flex:0 0 auto" onclick="createDeck()">+</button>
+          <button style="flex:0 0 auto" onclick="renameDeck()">Rename</button>
+          <button class="err" style="flex:0 0 auto" onclick="deleteDeck()">Del</button>
         </div>
 
         <hr style="border:0;border-top:1px solid var(--border);margin:16px 0" />
@@ -571,58 +397,57 @@
         <div class="stage" id="studyStage">
           <div class="stage-meta">
             <span id="cardCounter">Карточка 0 / 0</span>
-            <span id="cardIdLabel">ID: —</span>
+            <span id="modeTaskBadge" class="pill">Режим 0</span>
           </div>
 
           <div class="ru-sentence" id="studyRu">Выберите колоду и загрузите карточки</div>
           <div class="jp-sentence" id="studyJp"></div>
           <div class="hint-line" id="studyHint"></div>
 
-          <div class="audio-bar">
+          <div class="audio-bar" id="cardAudioBar">
             <button style="padding:6px 10px;font-size:0.8rem" onclick="playCurrentAudio()">▶ Озвучка</button>
             <audio id="cardAudioPlayer" controls preload="none"></audio>
-            <span class="audio-status" id="audioStatus">UploadId: —</span>
+            <span class="audio-status" id="audioStatus">AudioId: —</span>
           </div>
 
-          <label for="userAnswerInput">Ваш ответ (целевое слово, перевод или фраза)</label>
-          <input id="userAnswerInput" placeholder="Введите ответ..." onkeydown="if(event.key==='Enter') checkAnswerStub()" />
+          <div id="textAnswerSection">
+            <label id="userAnswerLabel" for="userAnswerInput">Ваш ответ</label>
+            <input id="userAnswerInput" placeholder="Введите ответ..." onkeydown="if(event.key==='Enter') checkAnswerLocal()" />
+          </div>
+
+          <div id="canvasBox" class="canvas-box">
+            <div class="canvas-header">
+              <span>Нарисуйте целевое слово от руки (без фуриганы)</span>
+              <button type="button" style="padding:4px 9px;font-size:0.76rem" onclick="clearCanvas()">Очистить</button>
+            </div>
+            <canvas id="drawCanvas" width="720" height="220"></canvas>
+          </div>
 
           <div class="btn-row">
-            <button class="primary" onclick="checkAnswerStub()">Проверить ответ (черновик)</button>
+            <button onclick="checkAnswerLocal()">Проверить</button>
+            <button onclick="toggleReveal()">Показать ответ</button>
           </div>
 
+          <div id="revealBox" class="reveal-box"></div>
           <div id="answerNotice" class="notice"></div>
 
           <div id="breakdownBox" class="breakdown">
-            <div class="bd-item">
-              <div class="bd-label">WordPlain</div>
-              <div class="bd-val" id="bdWordPlain">—</div>
-            </div>
-            <div class="bd-item">
-              <div class="bd-label">SentencePlain</div>
-              <div class="bd-val" id="bdSentencePlain">—</div>
-            </div>
-            <div class="bd-item">
-              <div class="bd-label">WordTranslation</div>
-              <div class="bd-val" id="bdWordTr">—</div>
-            </div>
-            <div class="bd-item">
-              <div class="bd-label">VoiceActor</div>
-              <div class="bd-val" id="bdActor">—</div>
-            </div>
-            <div class="bd-item">
-              <div class="bd-label">UploadId</div>
-              <div class="bd-val" id="bdAudioId">—</div>
-            </div>
+            <pre class="raw-json" id="rawCardJson">null</pre>
           </div>
         </div>
 
-        <label style="margin-top:16px">Оценка (болванка под будущий эндпоинт ответа)</label>
-        <div class="btn-row" style="margin-top:6px">
-          <button class="err" onclick="submitReviewStub('again')">Снова</button>
-          <button class="warn" onclick="submitReviewStub('hard')">Сложно</button>
-          <button class="ok" onclick="submitReviewStub('good')">Хорошо</button>
-          <button onclick="submitReviewStub('easy')">Легко</button>
+        <label for="modeSelect" style="margin-top:16px">Режим тренировки (TrainingMode)</label>
+        <select id="modeSelect" onchange="renderCard()">
+          <option value="0">0 — Свободный просмотр</option>
+          <option value="1">1 — Японская речь → Русский текст (фраза)</option>
+          <option value="2">2 — Японский текст (фуригана) → Русский текст (слово)</option>
+          <option value="3">3 — Русский текст → Напечатанный японский текст (фраза)</option>
+          <option value="4">4 — Русский текст → Нарисованный японский текст (слово)</option>
+        </select>
+
+        <div class="btn-row" style="margin-top:10px">
+          <button id="btnAgain" class="err" onclick="submitReview(1)">Снова (Again = 1)</button>
+          <button id="btnGood" class="ok" onclick="submitReview(3)">Хорошо (Good = 3)</button>
         </div>
       </section>
 
@@ -645,27 +470,23 @@
       voiceActors: "/api/voice_actors",
     };
 
+    const HIGHLIGHT_MODES = new Set([2, 4]);
+
     let cards = [];
     let voiceActors = [];
     let currentIndex = 0;
     let underlineOnlyMode = false;
-    const reviewStubLog = [];
+    let isSubmittingReview = false;
+    let isRevealed = false;
+    let isDrawing = false;
 
-    function getBaseUrl() {
-      return document.getElementById("baseUrlInput").value.trim().replace(/\/+$/, "");
-    }
-
+    function getBaseUrl() { return document.getElementById("baseUrlInput").value.trim().replace(/\/+$/, ""); }
     function field(obj, ...names) {
       if (!obj) return "";
-      for (const n of names) {
-        if (obj[n] !== undefined && obj[n] !== null) return obj[n];
-      }
+      for (const n of names) if (obj[n] !== undefined && obj[n] !== null) return obj[n];
       return "";
     }
-
-    function uploadUrl(uploadId) {
-      return `${getBaseUrl()}${API.uploads}/${encodeURIComponent(String(uploadId))}`;
-    }
+    function uploadUrl(id) { return `${getBaseUrl()}${API.uploads}/${encodeURIComponent(String(id))}`; }
 
     function logEvent(title, payload) {
       const box = document.getElementById("logBox");
@@ -676,100 +497,159 @@
 
     async function api(path, options = {}) {
       const url = `${getBaseUrl()}${path}`;
-      const isFormData = options.body instanceof FormData;
-      const headers = {
-        ...(isFormData ? {} : { "Content-Type": "application/json" }),
-        ...(options.headers || {}),
-      };
-
       const res = await fetch(url, {
         credentials: "include",
-        headers,
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
         ...options,
       });
-
       const raw = await res.text();
       let data = raw;
       try { data = raw ? JSON.parse(raw) : null; } catch (_) {}
-
       logEvent(`${options.method || "GET"} ${path} -> ${res.status}`, data);
+
+      if (res.status === 401 || res.status === 403) {
+        setNotice("err", `Нет прав или сессия истекла (${res.status}). Проверьте Login и владельца колоды.`);
+      }
       return { ok: res.ok, status: res.status, data };
     }
 
-    async function fileToBase64(file) {
-      const buf = await file.arrayBuffer();
-      const bytes = new Uint8Array(buf);
-      const chunkSize = 0x8000;
-      let binary = "";
-      for (let i = 0; i < bytes.length; i += chunkSize) {
-        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
-      }
-      return btoa(binary);
+    function setNotice(type, text) {
+      const el = document.getElementById("answerNotice");
+      el.className = `notice show ${type}`;
+      el.textContent = text;
+    }
+    function clearNotice() {
+      const el = document.getElementById("answerNotice");
+      el.className = "notice";
+      el.textContent = "";
     }
 
     function toggleHighlightStyle() {
       underlineOnlyMode = !underlineOnlyMode;
-      const stage = document.getElementById("studyStage");
-      const btn = document.getElementById("highlightModeBtn");
-      stage.classList.toggle("underline-only", underlineOnlyMode);
-      btn.textContent = underlineOnlyMode ? "Только линия" : "Фон + линия";
+      document.getElementById("studyStage").classList.toggle("underline-only", underlineOnlyMode);
+      document.getElementById("highlightModeBtn").textContent = underlineOnlyMode ? "Только линия" : "Фон + линия";
     }
 
-    function buildHighlightedJapaneseHtml(sentenceHtml, sentencePlain, wordPlain) {
+    function toggleReveal() {
+      isRevealed = !isRevealed;
+      document.getElementById("revealBox").classList.toggle("show", isRevealed);
+    }
+
+    function buildTokensHtml(tokens, highlightWord) {
+      return tokens.map(t => {
+        const text = String(t.text ?? "");
+        const reading = t.reading ? String(t.reading) : "";
+        const isTarget = Boolean(t.is_target ?? t.isTarget);
+        const inner = reading
+          ? `<ruby>${escapeHtml(text)}<rt>${escapeHtml(reading)}</rt></ruby>`
+          : escapeHtml(text);
+        if (highlightWord && isTarget) {
+          return `<span class="target-word">${inner}</span>`;
+        }
+        return inner;
+      }).join("");
+    }
+
+    function buildJapaneseHtml(card, highlightWord) {
+      const tokens = field(card, "sentence_tokens", "sentenceTokens", "SentenceTokens");
+      if (Array.isArray(tokens) && tokens.length > 0) {
+        return buildTokensHtml(tokens, highlightWord);
+      }
+
+      const sentenceHtml = field(card, "sentenceHtml", "SentenceHtml");
+      const sentencePlain = field(card, "sentencePlain", "SentencePlain");
+      const wordPlain = field(card, "wordPlain", "WordPlain");
       const fallback = sentenceHtml || sentencePlain || "";
-      if (!wordPlain || !fallback) return fallback;
+      if (!highlightWord || !wordPlain || !fallback) return fallback;
 
       const container = document.createElement("div");
       container.innerHTML = fallback;
-
       const chars = [];
       function walk(node) {
         if (node.nodeType === Node.TEXT_NODE) {
-          for (let i = 0; i < node.nodeValue.length; i++) {
-            chars.push({ node, offset: i, ch: node.nodeValue[i] });
-          }
+          for (let i = 0; i < node.nodeValue.length; i++) chars.push({ node, offset: i });
         } else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== "RT") {
-          for (const child of node.childNodes) {
-            walk(child);
-          }
+          for (const child of node.childNodes) walk(child);
         }
       }
       walk(container);
-
-      const visibleText = chars.map(x => x.ch).join("");
-      const startIdx = visibleText.indexOf(wordPlain);
-      if (startIdx === -1) return fallback;
-
-      const endIdx = startIdx + wordPlain.length;
-      const firstChar = chars[startIdx];
-      const lastChar = chars[endIdx - 1];
-      if (!firstChar || !lastChar) return fallback;
-
-      const startRuby = firstChar.node.parentElement?.closest("ruby");
-      const endRuby = lastChar.node.parentElement?.closest("ruby");
+      const visibleText = chars.map(x => x.node.nodeValue[x.offset]).join("");
+      const idx = visibleText.indexOf(wordPlain);
+      if (idx === -1) return fallback;
 
       const range = document.createRange();
-      if (startRuby && startRuby === endRuby) {
-        range.selectNode(startRuby);
-      } else {
-        range.setStart(firstChar.node, firstChar.offset);
-        range.setEnd(lastChar.node, lastChar.offset + 1);
-      }
+      const first = chars[idx];
+      const last = chars[idx + wordPlain.length - 1];
+      const r1 = first.node.parentElement?.closest("ruby");
+      const r2 = last.node.parentElement?.closest("ruby");
+      if (r1 && r1 === r2) range.selectNode(r1);
+      else { range.setStart(first.node, first.offset); range.setEnd(last.node, last.offset + 1); }
 
       const span = document.createElement("span");
       span.className = "target-word";
-      try {
-        range.surroundContents(span);
-      } catch (_) {
-        const fragment = range.extractContents();
-        span.appendChild(fragment);
+      try { range.surroundContents(span); } catch (_) {
+        const frag = range.extractContents();
+        span.appendChild(frag);
         range.insertNode(span);
       }
-
       return container.innerHTML;
     }
 
-    // --- Auth ---
+    function escapeHtml(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Canvas drawing (Mode 4)
+    function initCanvas() {
+      const canvas = document.getElementById("drawCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.lineWidth = 8;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#e6edf7";
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height),
+        };
+      };
+
+      const start = (e) => {
+        e.preventDefault();
+        isDrawing = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      const move = (e) => {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      const end = () => { isDrawing = false; };
+
+      canvas.addEventListener("pointerdown", start);
+      canvas.addEventListener("pointermove", move);
+      canvas.addEventListener("pointerup", end);
+      canvas.addEventListener("pointerleave", end);
+    }
+
+    function clearCanvas() {
+      const canvas = document.getElementById("drawCanvas");
+      canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    // Auth
     async function registerUser() {
       await api(`${API.users}/register`, {
         method: "POST",
@@ -779,7 +659,6 @@
         }),
       });
     }
-
     async function loginUser() {
       const r = await api(`${API.users}/login`, {
         method: "POST",
@@ -793,35 +672,25 @@
         await Promise.all([loadDecks(), loadVoiceActors()]);
       }
     }
-
     async function logoutUser() {
       await api(`${API.users}/logout`, { method: "POST" });
       document.getElementById("sessionPill").textContent = "logged out";
     }
+    async function listUsers() { await api(API.users); }
+    async function checkSecret() { await api("/secret"); }
 
-    async function listUsers() {
-      await api(API.users);
-    }
-
-    async function checkSecret() {
-      await api("/secret");
-    }
-
-    // --- Voice Actors ---
+    // Voice Actors
     async function loadVoiceActors() {
       const r = await api(`${API.voiceActors}/`);
       if (!r.ok || !Array.isArray(r.data)) return;
-
       voiceActors = r.data;
       renderVoiceActors();
       renderVoiceActorSelect();
     }
-
     function renderVoiceActorSelect() {
       const sel = document.getElementById("voiceActorSelect");
       const prev = sel.value;
-      sel.innerHTML = `<option value="">— Без актёра —</option>`;
-
+      sel.innerHTML = `<option value="">— Выберите актёра —</option>`;
       for (const a of voiceActors) {
         const id = field(a, "id", "Id");
         const name = field(a, "name", "Name");
@@ -830,191 +699,126 @@
         opt.textContent = `${name} (#${id})`;
         sel.appendChild(opt);
       }
-
-      if (prev && [...sel.options].some(o => o.value === prev)) {
-        sel.value = prev;
-      }
+      if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
     }
-
     function renderVoiceActors() {
       const list = document.getElementById("voiceActorsList");
       const selectedId = document.getElementById("voiceActorSelect").value;
-      list.innerHTML = "";
-
-      if (voiceActors.length === 0) {
-        list.innerHTML = `<div class="actor-meta">Актёров пока нет</div>`;
-        return;
-      }
-
+      list.innerHTML = voiceActors.length ? "" : `<div class="actor-meta">Актёров пока нет</div>`;
       for (const a of voiceActors) {
         const id = field(a, "id", "Id");
         const name = field(a, "name", "Name");
         const desc = field(a, "description", "Description");
-        const refText = field(a, "referenceTranscription", "ReferenceTranscription");
         const refAudioId = field(a, "referenceAudioId", "ReferenceAudioId");
-
-        const card = document.createElement("div");
-        card.className = "actor-card" + (String(id) === selectedId ? " selected" : "");
-        card.innerHTML = `
-          <div class="actor-top">
-            <span>${escapeHtml(name)}</span>
-            <span class="pill">#${escapeHtml(id)}</span>
-          </div>
+        const div = document.createElement("div");
+        div.className = "actor-card" + (String(id) === selectedId ? " selected" : "");
+        div.innerHTML = `
+          <div class="actor-top"><span>${escapeHtml(name)}</span><span class="pill">#${escapeHtml(id)}</span></div>
           ${desc ? `<div class="actor-meta">${escapeHtml(desc)}</div>` : ""}
-          ${refText ? `<div class="actor-meta">Текст: ${escapeHtml(refText)}</div>` : ""}
-          <div class="actor-actions">
-            <button type="button" onclick="selectVoiceActor('${escapeAttr(id)}')">Выбрать</button>
-            <button type="button" onclick="inspectVoiceActor('${escapeAttr(id)}')">JSON</button>
-            ${refAudioId !== "" ? `<button type="button" onclick="playActorReference('${escapeAttr(id)}', '${escapeAttr(refAudioId)}')">▶ Референс</button>` : ""}
-          </div>
-        `;
-        list.appendChild(card);
+          <div class="btn-row" style="margin-top:4px">
+            <button type="button" onclick="selectVoiceActor('${id}')">Выбрать</button>
+            ${refAudioId !== "" ? `<button type="button" onclick="playActorRef('${refAudioId}')">▶ Референс</button>` : ""}
+          </div>`;
+        list.appendChild(div);
       }
     }
-
-    function escapeHtml(v) {
-      return String(v ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(v) {
-      return String(v ?? "").replace(/'/g, "&#39;");
-    }
-
     function selectVoiceActor(id) {
       document.getElementById("voiceActorSelect").value = String(id);
       renderVoiceActors();
     }
-
-    async function inspectVoiceActor(id) {
-      await api(`${API.voiceActors}/${encodeURIComponent(String(id))}`);
-    }
-
-    async function playActorReference(actorId, audioId) {
+    async function playActorRef(audioId) {
       const player = document.getElementById("actorAudioPlayer");
-      const status = document.getElementById("actorAudioStatus");
       player.src = uploadUrl(audioId);
-      status.textContent = `Актёр #${actorId} · upload #${audioId}`;
-      try {
-        await player.play();
-      } catch (err) {
-        setNotice("err", `Не удалось воспроизвести референс: ${err.message}`);
-      }
+      document.getElementById("actorAudioStatus").textContent = `upload #${audioId}`;
+      await player.play().catch(() => {});
     }
-
+    async function fileToBase64(file) {
+      const buf = await file.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      return btoa(bin);
+    }
     async function createVoiceActor() {
       const name = document.getElementById("actorNameInput").value.trim();
-      const description = document.getElementById("actorDescInput").value.trim();
-      const refText = document.getElementById("actorRefTextInput").value.trim();
-      const fileInput = document.getElementById("actorRefAudioInput");
-      const file = fileInput.files?.[0];
-
-      if (!name) {
-        setNotice("info", "Укажите Name актёра.");
-        return;
-      }
-      if (!file) {
-        setNotice("info", "Выберите файл (.wav).");
-        return;
-      }
-
-      const referenceAudioBase64 = await fileToBase64(file);
-
+      const file = document.getElementById("actorRefAudioInput").files?.[0];
+      if (!name || !file) return setNotice("info", "Укажите Name и выберите .wav файл.");
       const r = await api(`${API.voiceActors}/`, {
         method: "POST",
         body: JSON.stringify({
           Name: name,
-          Description: description,
-          ReferenceTranscription: refText,
-          ReferenceAudioBase64: referenceAudioBase64,
+          Description: document.getElementById("actorDescInput").value.trim(),
+          ReferenceTranscription: document.getElementById("actorRefTextInput").value.trim(),
+          ReferenceAudioBase64: await fileToBase64(file),
         }),
       });
-
       if (r.ok) {
-        document.getElementById("actorNameInput").value = "";
-        document.getElementById("actorDescInput").value = "";
-        document.getElementById("actorRefTextInput").value = "";
-        fileInput.value = "";
         await loadVoiceActors();
-        const createdId = field(r.data, "id", "Id");
-        if (createdId !== "") {
-          selectVoiceActor(createdId);
-        }
         setNotice("ok", `Актёр «${name}» создан.`);
-      } else if (r.status === 415) {
-        setNotice("err", "Сервер вернул 415: проверьте формат WAV.");
       }
     }
 
-    // --- Decks & Cards ---
+    // Decks & Cards
     async function loadDecks() {
       const r = await api(`${API.decks}/`);
       if (!r.ok || !Array.isArray(r.data)) return;
-
-      const select = document.getElementById("deckSelect");
-      const prev = select.value;
-      select.innerHTML = "";
-
+      const sel = document.getElementById("deckSelect");
+      const prev = sel.value;
+      sel.innerHTML = "";
       for (const d of r.data) {
         const id = field(d, "id", "Id");
         const name = field(d, "name", "Name");
         const opt = document.createElement("option");
-        opt.value = id;
+        opt.value = String(id);
         opt.textContent = `${name} (#${id})`;
-        select.appendChild(opt);
+        sel.appendChild(opt);
       }
-
-      if (prev && [...select.options].some(o => o.value === prev)) {
-        select.value = prev;
-      }
-
-      if (select.value) {
-        await loadCards();
-      }
+      if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+      if (sel.value) await loadCards();
     }
-
     async function createDeck() {
       const name = document.getElementById("newDeckNameInput").value.trim();
       if (!name) return;
-      const r = await api(`${API.decks}/`, {
-        method: "POST",
-        body: JSON.stringify({ Name: name }),
-      });
+      const r = await api(`${API.decks}/`, { method: "POST", body: JSON.stringify({ Name: name }) });
       if (r.ok) {
         document.getElementById("newDeckNameInput").value = "";
         await loadDecks();
-        const createdId = field(r.data, "id", "Id");
-        if (createdId !== "") {
-          document.getElementById("deckSelect").value = String(createdId);
-          await loadCards();
-        }
       }
     }
-
-    async function createCard() {
+    async function renameDeck() {
+      const deckId = document.getElementById("deckSelect").value;
+      const name = document.getElementById("newDeckNameInput").value.trim();
+      if (!deckId || !name) return;
+      const r = await api(`${API.decks}/${deckId}`, { method: "PATCH", body: JSON.stringify({ Name: name }) });
+      if (r.ok) await loadDecks();
+    }
+    async function deleteDeck() {
       const deckId = document.getElementById("deckSelect").value;
       if (!deckId) return;
-
-      const actorVal = document.getElementById("voiceActorSelect").value;
-      const payload = {
-        raw_japanese_sentence: document.getElementById("jpInput").value,
-        raw_russian_sentence: document.getElementById("ruInput").value,
-        context_hint: document.getElementById("hintInput").value,
-      };
-      if (actorVal) {
-        payload.voice_actor_id = Number(actorVal) || actorVal;
+      const r = await api(`${API.decks}/${deckId}`, { method: "DELETE" });
+      if (r.ok) {
+        cards = [];
+        currentIndex = 0;
+        renderChips();
+        renderCard();
+        await loadDecks();
       }
-
+    }
+    async function createCard() {
+      const deckId = document.getElementById("deckSelect").value;
+      const actorId = document.getElementById("voiceActorSelect").value;
+      if (!deckId) return;
+      if (!actorId) return setNotice("info", "Выберите актёра озвучки (сервер требует VoiceActorId).");
       const r = await api(`${API.decks}/${deckId}/cards`, {
         method: "POST",
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          raw_japanese_sentence: document.getElementById("jpInput").value,
+          raw_russian_sentence: document.getElementById("ruInput").value,
+          context_hint: document.getElementById("hintInput").value,
+          voice_actor_id: Number(actorId),
+        }),
       });
-      if (r.ok) {
-        await loadCards();
-      }
+      if (r.ok) await loadCards();
     }
 
     async function loadCards() {
@@ -1022,7 +826,6 @@
       if (!deckId) return;
       const r = await api(`${API.decks}/${deckId}/cards`);
       if (!r.ok || !Array.isArray(r.data)) return;
-
       cards = r.data;
       currentIndex = 0;
       renderChips();
@@ -1037,156 +840,191 @@
         btn.type = "button";
         btn.className = "chip" + (idx === currentIndex ? " active" : "");
         btn.textContent = `#${field(c, "id", "Id")} ${field(c, "wordPlain", "WordPlain") || "card"}`;
-        btn.onclick = () => {
-          currentIndex = idx;
-          renderChips();
-          renderCard();
-        };
+        btn.onclick = () => { currentIndex = idx; isRevealed = false; renderChips(); renderCard(); };
         strip.appendChild(btn);
       });
     }
 
-    // --- Study & Audio ---
-    function setNotice(type, text) {
-      const el = document.getElementById("answerNotice");
-      el.className = `notice show ${type}`;
-      el.textContent = text;
-    }
+    function applyModeLayout(mode, card) {
+      const ruEl = document.getElementById("studyRu");
+      const jpEl = document.getElementById("studyJp");
+      const hintEl = document.getElementById("studyHint");
+      const audioBar = document.getElementById("cardAudioBar");
+      const textSection = document.getElementById("textAnswerSection");
+      const answerLabel = document.getElementById("userAnswerLabel");
+      const answerInput = document.getElementById("userAnswerInput");
+      const canvasBox = document.getElementById("canvasBox");
+      const badge = document.getElementById("modeTaskBadge");
 
-    function clearNotice() {
-      const el = document.getElementById("answerNotice");
-      el.className = "notice";
-      el.textContent = "";
+      const wordPlain = field(card, "wordPlain", "WordPlain");
+      const wordTr = field(card, "wordTranslation", "WordTranslation");
+      const ruSentence = field(card, "sentence_ru", "sentenceTranslation", "SentenceTranslation");
+      const hint = field(card, "context_hint", "contextHint", "ContextHint");
+
+      jpEl.classList.remove("hidden-prompt", "no-furigana");
+      ruEl.classList.remove("hidden-prompt");
+      audioBar.classList.remove("hidden-audio");
+      textSection.style.display = "block";
+      canvasBox.classList.remove("show");
+
+      if (mode === 1) {
+        badge.textContent = "Режим 1: Речь → Русский (фраза)";
+        ruEl.classList.add("hidden-prompt");
+        jpEl.classList.add("hidden-prompt");
+        hintEl.textContent = "";
+        answerLabel.textContent = "Перевод фразы на русский";
+        answerInput.placeholder = "Введите русский перевод...";
+      } else if (mode === 2) {
+        badge.textContent = "Режим 2: Японский (фуригана) → Русский (слово)";
+        ruEl.classList.add("hidden-prompt");
+        hintEl.textContent = hint ? `Контекст: ${hint}` : "";
+        answerLabel.textContent = "Перевод выделенного слова на русский";
+        answerInput.placeholder = "Введите перевод слова...";
+      } else if (mode === 3) {
+        badge.textContent = "Режим 3: Русский → Японский текст (фраза)";
+        ruEl.textContent = ruSentence || "—";
+        jpEl.classList.add("hidden-prompt");
+        audioBar.classList.add("hidden-audio");
+        hintEl.textContent = hint ? `Контекст: ${hint}` : "";
+        answerLabel.textContent = "Напечатайте японскую фразу";
+        answerInput.placeholder = "Введите текст на японском...";
+      } else if (mode === 4) {
+        badge.textContent = "Режим 4: Русский → Рисунок слова";
+        ruEl.textContent = wordTr ? `${ruSentence || ""} · Слово: ${wordTr}` : (ruSentence || "—");
+        jpEl.classList.add("hidden-prompt", "no-furigana");
+        audioBar.classList.add("hidden-audio");
+        hintEl.textContent = hint ? `Контекст (без фуриганы): ${hint}` : "";
+        textSection.style.display = "none";
+        canvasBox.classList.add("show");
+      } else {
+        badge.textContent = "Режим 0: Просмотр";
+        ruEl.textContent = ruSentence || "—";
+        hintEl.textContent = hint ? `Подсказка: ${hint}` : "";
+        answerLabel.textContent = "Ваш ответ";
+        answerInput.placeholder = "Введите ответ...";
+      }
+
+      const revealBox = document.getElementById("revealBox");
+      revealBox.innerHTML = `
+        <div><strong>Японский:</strong> ${buildJapaneseHtml(card, false)}</div>
+        <div><strong>Слово:</strong> ${escapeHtml(wordPlain || "—")} (${escapeHtml(wordTr || "—")})</div>
+        <div><strong>Перевод:</strong> ${escapeHtml(ruSentence || "—")}</div>
+      `;
+      revealBox.classList.toggle("show", isRevealed);
     }
 
     function renderCard() {
       clearNotice();
       document.getElementById("userAnswerInput").value = "";
+      clearCanvas();
 
+      const mode = Number(document.getElementById("modeSelect").value);
       const player = document.getElementById("cardAudioPlayer");
       const status = document.getElementById("audioStatus");
+      const rawJsonEl = document.getElementById("rawCardJson");
 
-      if (cards.length === 0) {
+      if (!cards.length) {
         document.getElementById("cardCounter").textContent = "Карточка 0 / 0";
-        document.getElementById("cardIdLabel").textContent = "ID: —";
         document.getElementById("studyRu").textContent = "В этой колоде пока нет карточек";
         document.getElementById("studyJp").innerHTML = "";
         document.getElementById("studyHint").textContent = "";
-        player.removeAttribute("src");
-        player.load();
-        status.textContent = "UploadId: —";
+        document.getElementById("revealBox").classList.remove("show");
+        player.removeAttribute("src"); player.load();
+        status.textContent = "AudioId: —";
+        rawJsonEl.textContent = "null";
         return;
       }
 
       const c = cards[currentIndex];
-      const id = field(c, "id", "Id");
-      const uploadId = field(c, "audioId", "AudioId", "uploadId", "UploadId");
-      const actorId = field(c, "voiceActorId", "VoiceActorId");
-      const actorObj = voiceActors.find(a => String(field(a, "id", "Id")) === String(actorId));
-      const actorLabel = actorObj
-        ? `${field(actorObj, "name", "Name")} (#${actorId})`
-        : (actorId ? `#${actorId}` : "—");
-
-      const jpHtml = field(c, "sentenceHtml", "SentenceHtml");
-      const jpPlain = field(c, "sentencePlain", "SentencePlain");
-      const wordPlain = field(c, "wordPlain", "WordPlain");
-      const ruTr = field(c, "sentenceTranslation", "SentenceTranslation");
-      const hint = field(c, "contextHint", "ContextHint");
+      const audioId = field(c, "audioId", "AudioId");
+      const ruTr = field(c, "sentence_ru", "sentenceTranslation", "SentenceTranslation");
 
       document.getElementById("cardCounter").textContent = `Карточка ${currentIndex + 1} / ${cards.length}`;
-      document.getElementById("cardIdLabel").textContent = `ID: ${id}`;
       document.getElementById("studyRu").textContent = ruTr || "—";
-      document.getElementById("studyJp").innerHTML = buildHighlightedJapaneseHtml(jpHtml, jpPlain, wordPlain);
-      document.getElementById("studyHint").textContent = hint ? `Подсказка: ${hint}` : "";
+      document.getElementById("studyJp").innerHTML = buildJapaneseHtml(c, HIGHLIGHT_MODES.has(mode));
 
-      if (uploadId !== "") {
-        player.src = uploadUrl(uploadId);
-        status.textContent = `UploadId: ${uploadId}`;
+      if (audioId !== "") {
+        player.src = uploadUrl(audioId);
+        status.textContent = `AudioId: ${audioId}`;
       } else {
-        player.removeAttribute("src");
-        player.load();
+        player.removeAttribute("src"); player.load();
         status.textContent = "Аудио отсутствует";
       }
 
-      document.getElementById("bdWordPlain").textContent = wordPlain || "—";
-      document.getElementById("bdSentencePlain").textContent = jpPlain || "—";
-      document.getElementById("bdWordTr").textContent = field(c, "wordTranslation", "WordTranslation") || "—";
-      document.getElementById("bdActor").textContent = actorLabel;
-      document.getElementById("bdAudioId").textContent = uploadId !== "" ? String(uploadId) : "—";
+      applyModeLayout(mode, c);
+      rawJsonEl.textContent = JSON.stringify(c, null, 2);
     }
 
     async function playCurrentAudio() {
       const player = document.getElementById("cardAudioPlayer");
-      if (!player.src) {
-        setNotice("info", "У этой карточки нет UploadId.");
-        return;
-      }
-      try {
-        await player.play();
-      } catch (err) {
-        setNotice("err", `Не удалось воспроизвести аудио: ${err.message}`);
-      }
+      if (!player.src) return setNotice("info", "У карточки нет AudioId.");
+      await player.play().catch(err => setNotice("err", `Ошибка аудио: ${err.message}`));
     }
 
-    function nextCard() {
-      if (cards.length === 0) return;
-      currentIndex = (currentIndex + 1) % cards.length;
-      renderChips();
-      renderCard();
-    }
+    function nextCard() { if (cards.length) { currentIndex = (currentIndex + 1) % cards.length; isRevealed = false; renderChips(); renderCard(); } }
+    function prevCard() { if (cards.length) { currentIndex = (currentIndex - 1 + cards.length) % cards.length; isRevealed = false; renderChips(); renderCard(); } }
+    function toggleBreakdown() { document.getElementById("breakdownBox").classList.toggle("show"); }
 
-    function prevCard() {
-      if (cards.length === 0) return;
-      currentIndex = (currentIndex - 1 + cards.length) % cards.length;
-      renderChips();
-      renderCard();
-    }
-
-    function toggleBreakdown() {
-      document.getElementById("breakdownBox").classList.toggle("show");
-    }
-
-    function checkAnswerStub() {
-      if (cards.length === 0) {
-        setNotice("info", "Нет активной карточки.");
-        return;
-      }
-      const ans = document.getElementById("userAnswerInput").value.trim();
-      if (!ans) {
-        setNotice("info", "Введите ответ.");
-        return;
-      }
-
+    function checkAnswerLocal() {
+      if (!cards.length) return;
+      const mode = Number(document.getElementById("modeSelect").value);
       const c = cards[currentIndex];
+      isRevealed = true;
+      document.getElementById("revealBox").classList.add("show");
+
+      if (mode === 4) {
+        setNotice("info", "Режим рисования: сверьте свой штрих с ответом ниже и выберите оценку.");
+        return;
+      }
+
+      const ans = document.getElementById("userAnswerInput").value.trim();
+      if (!ans) return setNotice("info", "Введите ответ.");
+
       const wordPlain = field(c, "wordPlain", "WordPlain").trim();
       const wordTr = field(c, "wordTranslation", "WordTranslation").trim();
       const sentPlain = field(c, "sentencePlain", "SentencePlain").trim();
+      const sentRu = field(c, "sentence_ru", "sentenceTranslation", "SentenceTranslation").trim();
 
       const ok =
+        (mode === 1 && sentRu && ans.toLowerCase() === sentRu.toLowerCase()) ||
+        (mode === 2 && wordTr && ans.toLowerCase() === wordTr.toLowerCase()) ||
+        (mode === 3 && sentPlain && ans === sentPlain) ||
         (wordPlain && ans === wordPlain) ||
         (wordTr && ans.toLowerCase() === wordTr.toLowerCase()) ||
         (sentPlain && ans === sentPlain);
 
-      if (ok) {
-        setNotice("ok", `Совпадает (черновая проверка). Ожидалось: ${wordPlain} / ${wordTr}`);
-      } else {
-        setNotice("err", `Не совпадает. Целевое слово: «${wordPlain}» (${wordTr})`);
+      setNotice(ok ? "ok" : "err", ok ? "Совпадает с эталоном." : "Не совпадает — сверьте блок ответа.");
+    }
+
+    async function submitReview(rating) {
+      if (isSubmittingReview || !cards.length) return;
+      const deckId = document.getElementById("deckSelect").value;
+      const c = cards[currentIndex];
+      const cardId = field(c, "id", "Id");
+      const mode = Number(document.getElementById("modeSelect").value);
+
+      isSubmittingReview = true;
+      document.getElementById("btnAgain").disabled = true;
+      document.getElementById("btnGood").disabled = true;
+
+      try {
+        const r = await api(`${API.decks}/${deckId}/cards/${cardId}/answer`, {
+          method: "POST",
+          body: JSON.stringify({ rating, mode }),
+        });
+        if (r.ok) {
+          isRevealed = false;
+          setNotice("ok", `Ответ (${rating === 3 ? "Good" : "Again"}) учтён сервером.`);
+          await loadCards();
+        }
+      } finally {
+        isSubmittingReview = false;
+        document.getElementById("btnAgain").disabled = false;
+        document.getElementById("btnGood").disabled = false;
       }
     }
 
-    function submitReviewStub(rating) {
-      const c = cards[currentIndex];
-      const entry = {
-        cardId: c ? field(c, "id", "Id") : null,
-        userAnswer: document.getElementById("userAnswerInput").value.trim(),
-        rating,
-        at: new Date().toISOString(),
-      };
-      reviewStubLog.push(entry);
-      logEvent("STUB review (локально)", entry);
-      setNotice("info", `Оценка «${rating}» сохранена локально (заглушка под будущий POST).`);
-    }
-
+    initCanvas();
     loadVoiceActors().catch(() => {});
   </script>
 </body>

@@ -17,7 +17,7 @@ card_payload = {
 
 
 def get_or_create_deck(session: requests.Session, deck_name: str) -> int:
-    resp = session.get(f"{BASE_URL}/api/decks/", timeout=15)
+    resp = session.get(f"{BASE_URL}/api/decks/", time2 out=15)
     resp.raise_for_status()
     decks = resp.json()
 
